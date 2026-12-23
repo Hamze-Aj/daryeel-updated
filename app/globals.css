@@ -480,9 +480,13 @@ li { font-size: 0.94rem; color: #333; margin-bottom: 0.3rem; }
   height: 220px;
   overflow: hidden;
 }
+.photo-strip {
+  grid-template-rows: minmax(0, 1fr);
+}
 .photo-strip img {
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
   object-position: center;
   display: block;
@@ -1154,7 +1158,7 @@ li { font-size: 0.94rem; color: #333; margin-bottom: 0.3rem; }
     flex-direction: column;
     gap: 0.5rem;
   }
-  .girls-impact-photos img:first-child {
+  .girls-impact-photos > img:first-child {
     width: 100%;
     height: 240px;
     object-fit: cover;
@@ -1211,7 +1215,6 @@ li { font-size: 0.94rem; color: #333; margin-bottom: 0.3rem; }
     .achieve-grid { grid-template-columns: repeat(2, 1fr); }
     .impact-stats-grid { grid-template-columns: repeat(3, 1fr); }
     .girls-impact-layout { grid-template-columns: 1fr; gap: 1.5rem; }
-    .girls-impact-photos { display: none; }
     .funding-layout { grid-template-columns: 1fr; gap: 1.5rem; }
     .funding-layout img { height: 220px; }
     .principal-section { grid-template-columns: 1fr; }
@@ -1749,3 +1752,198 @@ textarea.form-input {
   .team-grid--3col { grid-template-columns: 1fr; }
 }
 
+
+/* ============================================================
+   NEW GIRLS' PHOTOS, PORTRAIT HERO SLIDES & VIDEO SECTIONS
+   (added with the new school photos — keeps the existing palette)
+   ============================================================ */
+
+/* Portrait photos cropped into wide frames: keep faces in view */
+.img-focus-girls { object-position: center 42%; }
+.girls-impact-photos > img.img-focus-girls { object-position: center 62%; }
+.girls-impact-photos__row img.img-focus-girls { object-position: center 78%; }
+.photo-strip img.img-focus-girls { object-position: center 45%; }
+
+/* Home: Girls' Education photo pair (portrait photos shown in full) */
+.girls-photo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+.girls-photo-pair figure {
+  margin: 0;
+  background: #f5f3ee;
+  border: 1px solid #e6e3de;
+  padding: 4px;
+}
+.girls-photo-pair img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+/* Hero carousel: portrait slides keep the whole photo visible on the right,
+   over a soft blurred copy of the same photo */
+.carousel__slide--portrait { background: #0f2560; }
+.carousel__slide--portrait .hero__image--backdrop {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: blur(26px) brightness(0.7);
+  transform: scale(1.15);
+  opacity: 1;
+  z-index: 0;
+}
+.carousel__slide--portrait .hero__image--portrait {
+  position: absolute;
+  top: 0; bottom: 0; right: 6%; left: auto;
+  width: auto; height: 100%;
+  max-width: 60%;
+  object-fit: contain;
+  opacity: 1;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.carousel__slide--portrait .hero__overlay {
+  z-index: 2;
+  background: linear-gradient(to right, rgba(15, 37, 96, 0.9) 0%, rgba(15, 37, 96, 0.72) 40%, rgba(15, 37, 96, 0.15) 70%, rgba(0, 0, 0, 0.05) 100%);
+}
+.carousel__slide--portrait .hero__content { z-index: 3; }
+
+@media (max-width: 900px) {
+  .carousel__slide--portrait .hero__image--portrait { right: 2%; max-width: 55%; }
+}
+@media (max-width: 640px) {
+  .carousel__slide--portrait .hero__image--portrait {
+    right: 0; left: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .carousel__slide--portrait .hero__overlay {
+    background: linear-gradient(to top, rgba(15, 37, 96, 0.94) 0%, rgba(15, 37, 96, 0.72) 45%, rgba(15, 37, 96, 0.25) 100%);
+  }
+  .girls-photo-pair { gap: 0.6rem; }
+}
+
+/* Projects: Girls' Education portrait photo grid */
+.project-photos.project-photos--portraits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+.project-photos.project-photos--portraits figure {
+  margin: 0;
+  background: #fff;
+  border: 1px solid #e6e3de;
+  padding: 4px;
+}
+.project-photos.project-photos--portraits img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+/* Projects: school video (16:9) */
+.school-video-section {
+  padding: 3.2rem 0;
+  background: #f5f3ee;
+  border-bottom: 1px solid #e6e3de;
+}
+.school-video {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 2.6rem;
+  align-items: center;
+}
+.school-video__text h3 { font-size: 1.45rem; margin-bottom: 0.7rem; }
+.school-video__text p { font-size: 0.93rem; color: #444; margin-bottom: 0.9rem; }
+.school-video__media { margin: 0; }
+.school-video__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f2560;
+  border: 4px solid #fff;
+  outline: 1px solid #e6e3de;
+  box-shadow: 0 4px 14px rgba(15, 37, 96, 0.12);
+  overflow: hidden;
+}
+.school-video__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.school-video__media figcaption {
+  margin-top: 0.7rem;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 0.86rem;
+  color: #555;
+  text-align: center;
+}
+.video-fallback { font-size: 0.82rem !important; color: #666 !important; }
+
+/* Projects: girls' video (vertical YouTube Short) */
+.girls-video-section {
+  padding: 3.2rem 0;
+  background: #fff;
+  border-bottom: 1px solid #e6e3de;
+}
+.girls-video {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3rem;
+  align-items: center;
+  max-width: 920px;
+  margin: 0 auto;
+  background: #f5f3ee;
+  border: 1px solid #e6e3de;
+  border-top: 3px solid #1a44c8;
+  padding: 2rem 2.4rem;
+}
+.girls-video__frame {
+  position: relative;
+  width: 290px;
+  aspect-ratio: 9 / 16;
+  background: #0f2560;
+  border: 5px solid #fff;
+  outline: 1px solid #e6e3de;
+  box-shadow: 0 4px 14px rgba(15, 37, 96, 0.14);
+  overflow: hidden;
+}
+.girls-video__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.girls-video__text h3 { font-size: 1.45rem; margin-bottom: 0.7rem; }
+.girls-video__text p { font-size: 0.93rem; color: #444; margin-bottom: 0.9rem; max-width: 100%; }
+.girls-video__actions {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+.video-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1a44c8;
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .school-video { grid-template-columns: 1fr; gap: 1.6rem; }
+  .girls-video { grid-template-columns: 1fr; gap: 1.6rem; justify-items: center; padding: 1.6rem 1.4rem; }
+  .girls-video__text { text-align: left; }
+  .girls-video__frame { width: min(290px, 100%); }
+}
+
+/* Home photo strip: 2 x 2 on small screens, rows share the strip height evenly */
+@media (max-width: 900px) {
+  .photo-strip { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+}

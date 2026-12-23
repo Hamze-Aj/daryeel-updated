@@ -37,9 +37,9 @@
     /* GIRLS SECTION */
     .girls-impact-layout { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; margin-top:1.5rem; }
     .girls-impact-photos { display:flex; flex-direction:column; gap:.5rem; }
-    .girls-impact-photos img:first-child { width:100%; height:240px; object-fit:cover; object-position:center top; display:block; }
+    .girls-impact-photos > img:first-child { width:100%; height:240px; object-fit:cover; object-position:center 62%; display:block; }
     .girls-impact-photos__row { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
-    .girls-impact-photos__row img { width:100%; height:135px; object-fit:cover; object-position:center top; display:block; }
+    .girls-impact-photos__row img { width:100%; height:135px; object-fit:cover; object-position:center 78%; display:block; }
     .girls-stat-callout { background:#edf2fb; border:1px solid #c0d4f5; padding:1.2rem 1.4rem; margin-bottom:1.2rem; }
     .girls-stat-callout__num { font-family:Georgia,serif; font-size:2.2rem; color:#1a44c8; display:block; }
     .girls-stat-callout__label { font-size:.85rem; color:#444; }
@@ -91,7 +91,6 @@
       .impact-stats-grid { grid-template-columns:repeat(3,1fr); }
       .achieve-grid { grid-template-columns:repeat(2,1fr); }
       .girls-impact-layout { grid-template-columns:1fr; gap:1.5rem; }
-      .girls-impact-photos { display:none; }
       .funding-layout { grid-template-columns:1fr; gap:1.5rem; }
       .funding-layout img { height:220px; }
       .principal-section { grid-template-columns:1fr; }
@@ -284,10 +283,10 @@
             </ul>
           </div>
           <div class="girls-impact-photos">
-            <img src="images/daryeel/file11.jpeg" alt="Girls in blue hijabs reading books in the school classroom" loading="lazy" />
+            <img src="images/daryeel/file11.jpeg" alt="Girls in white hijabs reading books in the school classroom" class="img-focus-girls" loading="lazy" />
             <div class="girls-impact-photos__row">
-              <img src="images/daryeel/file7.jpeg" alt="Girls students reading at their desks" loading="lazy" />
-              <img src="images/daryeel/file49.jpeg" alt="Group of girls students gathered outside the Education Officer office" loading="lazy" />
+              <img src="images/daryeel/file7.jpeg" alt="Girls students reading at their desks" class="img-focus-girls" loading="lazy" />
+              <img src="images/daryeel/file49.jpeg" alt="Group of girls students gathered outside the Education Officer office" class="img-focus-girls" loading="lazy" />
             </div>
           </div>
         </div>

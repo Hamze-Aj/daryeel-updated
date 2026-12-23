@@ -49,7 +49,7 @@
       padding: 3.5rem 0;
       border-bottom: 1px solid #e6e3de;
     }
-    .project-block:nth-child(even) { background: #f5f3ee; }
+    .project-block--shaded { background: #f5f3ee; }
 
     .project-block__inner {
       display: grid;
@@ -276,7 +276,7 @@
     <!-- INTRO -->
     <div class="projects-intro-section">
       <div class="container">
-        <p>From renovating a historic boarding school to planting fruit trees and building clean restrooms — every project transforms lives in Kebri Dahar and the Somali Region.</p>
+        <p>From renovating a historic boarding school to planting fruit trees and building clean restrooms — every project transforms lives in Kebri Dahar and the Somali Region. The Shaykosh Boarding School is one of these projects, alongside our work in girls' education, tree planting and greening, and water, sanitation and hygiene.</p>
       </div>
     </div>
 
@@ -314,8 +314,36 @@
       </div>
     </section>
 
+
+    <!-- SCHOOL VIDEO -->
+    <section class="school-video-section" id="school-video" aria-labelledby="school-video-heading">
+      <div class="container">
+        <div class="school-video">
+          <div class="school-video__text">
+            <span class="project-block__tag">Flagship Project</span>
+            <h3 id="school-video-heading">See Shaykosh Boarding School</h3>
+            <p>Take a look around the whole school — the classrooms, dormitories, library, trees and grounds that Daryeel and the community have worked together to restore.</p>
+            <p>The boarding school is one of Daryeel's projects, and it is home to the girls' education, greening and WASH work you can read about below.</p>
+            <p class="video-fallback">Having trouble viewing the video? <a href="https://youtu.be/WmFf2hRj_pw" target="_blank" rel="noopener noreferrer">Watch it on YouTube</a>.</p>
+          </div>
+          <figure class="school-video__media">
+            <div class="school-video__frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/WmFf2hRj_pw"
+                title="Video: Shaykosh Boarding School"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+            </div>
+            <figcaption>Shaykosh Boarding School, Kebri Dahar — one of Daryeel's community projects.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJECT 2: GIRLS' EDUCATION -->
-    <section class="project-block" id="girls" aria-labelledby="girls-heading">
+    <section class="project-block project-block--shaded" id="girls" aria-labelledby="girls-heading">
       <div class="container">
         <div class="project-block__inner reverse">
           <div class="project-block__body">
@@ -337,17 +365,50 @@
             </ul>
             <a href="donate.html" class="btn-primary" id="girls-donate-btn">Support This Project</a>
           </div>
-          <div class="project-photos">
-            <img src="images/new-sheygosh/shaygosh-30.jpeg"
-              alt="Students seated together in a bright classroom at Shaykosh Boarding School"
-              class="project-photos__main" loading="lazy" />
-            <div class="project-photos__row">
-              <img src="images/new-sheygosh/shaygosh-31.jpeg"
-                alt="Girls in blue hijabs reading books in the school classroom"
-                loading="lazy" />
-              <img src="images/new-sheygosh/shaygosh-32.jpeg"
-                alt="Group of girls students outside the Education Officer's office"
-                loading="lazy" />
+          <div class="project-photos project-photos--portraits">
+            <figure>
+              <img src="images/new-aust-images/girls-seated-yellow-hijabs.jpeg"
+                alt="Girls in yellow hijabs and blue uniforms sitting together in the shade at school" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="images/new-aust-images/girls-gathered-outside-classrooms.jpeg"
+                alt="A large group of girls in green hijabs gathered outside the classrooms" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="images/new-aust-images/girls-white-hijabs-smiling.jpeg"
+                alt="Girls in white hijabs sitting together outside a classroom block" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="images/daryeel/file48.jpeg"
+                alt="Girls students in white hijabs gathered outside the school building" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- GIRLS' EDUCATION VIDEO -->
+    <section class="girls-video-section" id="girls-video" aria-labelledby="girls-video-heading">
+      <div class="container">
+        <div class="girls-video">
+          <div class="girls-video__frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/yArjwnPZLUw"
+              title="Video: Girls' education at Shaykosh Boarding School"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
+          <div class="girls-video__text">
+            <span class="project-block__tag">Girls' Education</span>
+            <h3 id="girls-video-heading">Meet the Girls We Support</h3>
+            <p>Watch a short video of the girls at Shaykosh Boarding School — the students whose lives are changed by safe dormitories, separate sanitation, uniforms, school supplies and caring teachers.</p>
+            <p>Every girl who stays in school becomes a source of strength for her family and her community. With your support, more girls from pastoralist families can have that chance.</p>
+            <div class="girls-video__actions">
+              <a href="donate.html" class="btn-primary" id="girls-video-donate-btn">Support Girls' Education</a>
+              <a href="https://youtube.com/shorts/yArjwnPZLUw" class="video-link" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
             </div>
           </div>
         </div>
@@ -389,7 +450,7 @@
     </section>
 
     <!-- PROJECT 4: WASH -->
-    <section class="project-block" id="wash" aria-labelledby="wash-heading">
+    <section class="project-block project-block--shaded" id="wash" aria-labelledby="wash-heading">
       <div class="container">
         <div class="project-block__inner reverse">
           <div class="project-block__body">
